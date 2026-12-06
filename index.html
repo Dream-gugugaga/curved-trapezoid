@@ -903,8 +903,8 @@
   .li-left .how-note{margin:34px 0 0;max-width:520px}
   .leaf-intro-page > .leaf-how{align-self:start;margin-top:34px}
   @media (max-width:900px){
-    .leaf-intro-page{grid-template-columns:1fr;align-content:start}
-    .leaf-intro-page > .leaf-how{margin-top:38px}
+    .leaf-section .leaf-intro-page{grid-template-columns:1fr;align-content:start;row-gap:6px}
+    .leaf-section .leaf-intro-page > .leaf-how{grid-column:1;grid-row:auto;margin-top:38px}
   }
   @media (max-width:720px){.leaf-section .leaf-intro-page{padding:64px 0 32px}}
   .leaf-section .leaf-runway{position:relative;height:360vh}
@@ -1002,7 +1002,7 @@
   body.leaf-mode .chapter-bar{ opacity:0; }
 
   /* ---------- 另一种算法：撒点（金秋配色） ---------- */
-  .mc-section{padding:92px 0 88px;background:#fffdf8}
+  .mc-section{padding:92px 24px 88px;background:#fffdf8}
   .mc-section .section-kicker{color:#a3865a}
   .mc-head{max-width:740px}
   .mc-head h2{margin:14px 0 0;font-size:clamp(32px,4.2vw,56px);line-height:1.08;letter-spacing:-.05em;font-weight:700;text-wrap:balance}
@@ -1048,8 +1048,8 @@
   #mcLaw{display:block;width:100%;height:280px}
   @media (max-width:900px){
     .mc-card{grid-template-columns:1fr}
-    .mc-stage{min-height:320px;border-right:0;border-bottom:1px solid #f0e4cc}
-    .mc-section{padding:64px 0 60px}
+    .mc-stage{min-height:250px;border-right:0;border-bottom:1px solid #f0e4cc}
+    .mc-section{padding:64px 18px 60px}
   }
 
     /* 四种取法的误差对比 */
@@ -1089,9 +1089,24 @@
     .function-card.fn-chip .function-expression { display: block; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
     .function-card.fn-chip .fn-meta { display: block; font-size: 10px; color: #86868b; white-space: nowrap; }
     @media (max-width: 900px) {
-      .fn-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin: 26px 0 20px; }
-      .function-card.fn-chip { flex: 0 0 auto; }
+      .fn-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin: 26px 0 20px;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .fn-strip::-webkit-scrollbar { display: none; }
+      .function-card.fn-chip { flex: 0 0 auto; width: auto; }
     }
+
+  /* 小屏修正：主标题、章节胶囊 */
+  @media (max-width: 520px){
+    .hero h1 { font-size: clamp(30px, 8.6vw, 40px); letter-spacing: -.04em; }
+    .hero-subtitle { font-size: 15.5px; }
+    .chapter-bar { display: none; }
+  }
+
+  /* 小屏：叶子卡片比视口高，取消钉住，避免顶部被裁 */
+  @media (max-width: 900px){
+    .leaf-runway{height:auto}
+    .leaf-sticky{position:static;height:auto;min-height:0;display:block;padding:28px 0}
+  }
 </style>
 </head>
 <body>
